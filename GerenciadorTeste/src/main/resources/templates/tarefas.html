@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciador de Tarefas</title>
+</head>
+<body>
+
+<h2>Bem vindo ao gerenciador de tarefas!</h2>
+
+<form th:action="@{/tarefas/adicionar}" method="post">
+
+    <p>Adicione uma tarefa:</p>
+    <input
+            type="text"
+            name="descricao"
+            required
+    >
+
+    <p>Prioridade:</p>
+    <select name="prioridade" required>
+        <option value="baixa">baixa</option>
+        <option value="media">média</option>
+        <option value="alta">alta</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Adicionar</button>
+
+</form>
+
+<hr>
+
+<h3>Suas tarefas:</h3>
+
+
+<form th:action="@{/tarefas/deletar}" method="post">
+
+    <ul>
+        <li th:each="tarefa : ${tarefas}">
+            <label>
+                <input
+                        type="radio"
+                        name="id"
+                        th:value="${tarefa.id}"
+                        required
+                >
+
+                <span th:text="${tarefa.descricao}"></span>
+                -
+                <span th:text="${tarefa.prioridade}"></span>
+            </label>
+        </li>
+    </ul>
+
+    <br>
+    <button type="submit">Deletar</button>
+
+</form>
+
+</body>
+</html>
